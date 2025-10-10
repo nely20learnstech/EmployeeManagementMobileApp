@@ -1,6 +1,6 @@
-import { notFound } from "@tanstack/react-router"
+// import { notFound } from "@tanstack/react-router"
 import type { AxiosError } from "axios"
-import { toast } from "react-toastify"
+import Toast from 'react-native-toast-message';
 
 export default function handleAxiosError(error: AxiosError | any): never {
     const response = error?.response
@@ -29,7 +29,7 @@ export default function handleAxiosError(error: AxiosError | any): never {
                 break
             case 404:
                 message = "Ressource introuvable."
-                throw notFound()
+                // throw notFound()
             case 500:
                 message = data?.detail || "Erreur interne du serveur."
                 break
@@ -46,8 +46,11 @@ export default function handleAxiosError(error: AxiosError | any): never {
     if (error?.message?.includes("Network"))
         message = "Impossible de se connecter au serveur."
 
-    toast.error(message)
-    throw new Error(message)
+    Toast.show({
+        type: 'error',
+        text1: message
+    })
+    // throw new Error(message)
 }
 
 // function notFound() {

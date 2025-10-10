@@ -1,7 +1,7 @@
 
 import { queryOptions } from "@tanstack/react-query"
 import { fetchCurrentEmployee, getAllEmployees, getEmployee, getEmployees } from "../api/employees"
-import { useAuth } from "@/context/AuthContext"
+
 
 export const fetchEmployeesQueryOptions = (page? : number) =>
   queryOptions({
@@ -27,12 +27,11 @@ export const fetchEmployeesQueryOptions = (page? : number) =>
 
 
     export const fetchCurrentEmployeesQueryOptions = (options = {}) =>{
-      const { user } = useAuth();
+
       
     return queryOptions({
         queryKey: ['currentEmployees'],
         queryFn: fetchCurrentEmployee,
         staleTime: 1000 * 60 * 1,
-        enabled: !!user,
       })
     }
