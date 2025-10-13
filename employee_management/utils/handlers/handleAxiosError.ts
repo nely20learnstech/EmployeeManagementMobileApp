@@ -2,7 +2,7 @@
 import type { AxiosError } from "axios"
 import Toast from 'react-native-toast-message';
 
-export default function handleAxiosError(error: AxiosError | any): never {
+export default function handleAxiosError(error: AxiosError | any) {
     const response = error?.response
     const data = response?.data
 

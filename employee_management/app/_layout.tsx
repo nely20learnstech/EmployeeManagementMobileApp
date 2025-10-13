@@ -21,12 +21,12 @@ export const unstable_settings = {
   anchor: "(tabs)",
 };
 
-onlineManager.setEventListener((setOnline) => {
-  const eventSubscription = Network.addNetworkStateListener((state) => {
-    setOnline(!!state.isConnected);
-  });
-  return eventSubscription.remove;
-});
+// onlineManager.setEventListener((setOnline) => {
+//   const eventSubscription = Network.addNetworkStateListener((state) => {
+//     setOnline(!!state.isConnected);
+//   });
+//   return eventSubscription.remove;
+// });
 
 // Trigger an update when the app state changes to "active"
 
