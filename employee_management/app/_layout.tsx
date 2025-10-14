@@ -15,6 +15,7 @@ import * as Network from "expo-network";
 import { useEffect } from "react";
 import { AppState, AppStateStatus, Platform } from "react-native";
 import Toast from 'react-native-toast-message';
+import { AuthProvider } from "@/context/AuthContext";
 
 
 export const unstable_settings = {
@@ -54,7 +55,8 @@ export default function RootLayout() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+     <AuthProvider>
+     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen
@@ -66,6 +68,7 @@ export default function RootLayout() {
         <PortalHost />
       </ThemeProvider>
       <Toast/>
+     </AuthProvider>
     </QueryClientProvider>
   );
 }

@@ -1,5 +1,8 @@
 import { getMe, login as apiLogin, logout as apiLogout } from "@/services/api/auth";
 import { createContext, useContext, useEffect, useState, type FC, type ReactNode } from "react";
+import { DeviceEventEmitter } from "react-native";
+import { NativeEventEmitter, NativeModules } from 'react-native';
+
 
 type User = {
     id: number; 
@@ -33,6 +36,10 @@ export const AuthProvider: FC<{children: ReactNode}> = ({
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true); 
 
+    const { MyNativeModule } = NativeModules;
+
+    const eventEmitter = new NativeEventEmitter(MyNativeModule);
+
     useEffect(() => {
         (async () => {
             try {
@@ -64,8 +71,8 @@ export const AuthProvider: FC<{children: ReactNode}> = ({
 
     useEffect(() => {
         const handleLogout = () => logout();
-        window.addEventListener("logout", handleLogout);
-        return () => window.removeEventListener("logout", handleLogout);
+        const subscription = eventEmitter.addListener("logout", handleLogout);
+        return () => subscription.remove();
       }, []);
       
 

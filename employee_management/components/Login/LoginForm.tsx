@@ -6,15 +6,18 @@ import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { Link, router } from "expo-router";
 
-export default function LoginPage() {
+export default function LoginForm() {
   const { login } = useAuth();
 
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-
+  // const [error, setError] = useState("");
+  const [errors, setErrors] = useState<{ detail?: string }>({});
   const handleSubmit = async () => {
+    setErrors({});
+
+
     try {
       const loggedUser = await login(username, password);
       if(loggedUser.is_staff || loggedUser.is_superuser){
@@ -27,7 +30,18 @@ export default function LoginPage() {
     } catch (err: any) {
       console.error(err)
       console.error("login error", err.response?.data?.detail )
-      setError(err.response?.data?.detail || "Login échoué");
+
+      if(err.response?.data){
+        const data = err.response.data;
+
+        setErrors({
+          detail: data.detail,
+        })
+      }
+      else {
+        setErrors({detail: "Login échoué"});
+      }
+      
     }
   };
 
@@ -40,7 +54,7 @@ export default function LoginPage() {
         className="w-full bg-white p-10 rounded-lg shadow-md max-w-md border"
       >
         <Text className="text-2xl font-bold text-center mb-4">Login</Text>
-        {error && <Text className="text-red-500 text-sm mb-2">{error}</Text>}
+        {errors.detail && <Text className="text-red-500 text-sm mb-2">{errors.detail}</Text>}
 
         <View className="mb-4">
           <Text>Nom d'utilisateur</Text>

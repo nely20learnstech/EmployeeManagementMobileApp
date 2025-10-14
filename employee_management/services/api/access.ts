@@ -2,26 +2,42 @@ import { BASE_URL } from "@/lib/constants";
 import handleAxiosError from "@/utils/handlers/handleAxiosError";
 import axios, { type AxiosRequestConfig } from "axios";
 import * as Keychain from "react-native-keychain";
-
+import * as SecureStore from 'expo-secure-store';
 // Load token from localStorage on init
 let accessToken: string | null = null;
 
-async () => {
-  const credentials = await Keychain.getGenericPassword({
-    service: "accessToken",
-  });
+// async () => {
+//   const credentials = await Keychain.getGenericPassword({
+//     service: "accessToken",
+//   });
 
-  if (credentials) accessToken = credentials.password;
+//   if (credentials) accessToken = credentials.password;
+// };
+
+
+export const getAccessToken = async () => {
+  accessToken = await SecureStore.getItemAsync('accessToken');
+  return accessToken;
 };
+
+
+// export const setAccessToken = async (token: string | null) => {
+//   accessToken = token;
+//   if (token) {
+//     await Keychain.setGenericPassword("access", token, {
+//       service: "accessToken",
+//     });
+//   } else {
+//     await Keychain.resetGenericPassword({ service: "accessToken" });
+//   }
+// };
 
 export const setAccessToken = async (token: string | null) => {
   accessToken = token;
   if (token) {
-    await Keychain.setGenericPassword("access", token, {
-      service: "accessToken",
-    });
+    await SecureStore.setItemAsync('accessToken', token);
   } else {
-    await Keychain.resetGenericPassword({ service: "accessToken" });
+    await SecureStore.deleteItemAsync('accessToken');
   }
 };
 

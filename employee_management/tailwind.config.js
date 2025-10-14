@@ -8,6 +8,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        'outer-space': '#484848',
+        'yellow-orange': '#F9AF3F',
+        'halloween-orange': '#F16322',
+        'custom-card': '#FAB12F',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
